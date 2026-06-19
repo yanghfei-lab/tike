@@ -1,0 +1,12 @@
+.page { padding: 0 32rpx 160rpx; background: #FFFFFF; min-height: 100vh; }
+.header { padding: 40rpx 0 24rpx; text-align: center; }
+.header-title { font-size: 40rpx; font-weight: 700; color: #1F2937; display: block; }
+.header-sub { font-size: 24rpx; color: #9CA3AF; margin-top: 8rpx; display: block; }
+.content { }
+.section-title { font-size: 30rpx; font-weight: 600; color: #1F2937; display: block; margin-top: 32rpx; margin-bottom: 12rpx; }
+.section-text { font-size: 26rpx; color: #4B5563; line-height: 1.7; display: block; margin-bottom: 8rpx; }
+
+.actions { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 20rpx; padding: 20rpx 32rpx 40rpx; background: #FFFFFF; box-shadow: 0 -4rpx 12rpx rgba(0,0,0,0.05); }
+.btn { flex: 1; text-align: center; padding: 24rpx; border-radius: 14rpx; font-size: 28rpx; font-weight: 500; }
+.btn-disagree { border: 2rpx solid #D1D5DB; color: #6B7280; background: #FFFFFF; }
+.btn-agree { background: #00B578; color: #FFFFFF; border: none; }

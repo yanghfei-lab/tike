@@ -1,0 +1,35 @@
+.page { background: #f0f2f5; min-height: 100vh; padding-bottom: 20px; }
+.header { background: linear-gradient(135deg, #00b894, #00cec9); padding: 30px 16px 20px; }
+.header-user { display: flex; align-items: center; gap: 10rpx; margin-bottom: 16rpx; }
+.hu-avatar { width: 64rpx; height: 64rpx; border-radius: 50%; border: 3rpx solid rgba(255,255,255,0.6); }
+.hu-placeholder { display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.25); color: #fff; font-size: 28rpx; font-weight: bold; }
+.hu-name { font-size: 30rpx; color: #fff; font-weight: 600; }
+.header-title { font-size: 22px; font-weight: 700; color: #fff; }
+.header-desc { font-size: 13px; color: rgba(255,255,255,0.7); margin-left: 8px; }
+
+.checkin-bar { display: flex; align-items: center; padding: 12px 16px; background: #fff; margin: 10px 12px; border-radius: 14px; gap: 12px; }
+.checkin-status { display: flex; align-items: center; gap: 6px; flex: 1; }
+.ci-icon { font-size: 20px; }
+.ci-text { font-size: 14px; font-weight: 600; color: #00b894; }
+.ci-day { font-size: 11px; color: #aaa; }
+.checkin-btn { display: flex; align-items: center; gap: 4px; padding: 8px 20px; background: linear-gradient(135deg, #00b894, #00cec9); color: #fff; border-radius: 20px; font-size: 14px; }
+.post-btn { padding: 8px 20px; background: #667eea; color: #fff; border-radius: 20px; font-size: 14px; }
+
+.feed-list { padding: 0 12px; }
+.post-card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+.post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.ph-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; text-align: center; line-height: 40px; font-size: 16px; font-weight: 600; }
+.ph-info { flex: 1; }
+.ph-name { font-size: 14px; font-weight: 600; display: block; }
+.ph-time { font-size: 11px; color: #bbb; }
+.ph-type { font-size: 12px; color: #e17055; }
+
+.post-content { font-size: 14px; color: #333; line-height: 1.6; margin-bottom: 8px; }
+
+.post-images { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.pi-img { width: calc(33.33% - 4px); height: 110px; border-radius: 8px; }
+
+.post-actions { display: flex; gap: 20px; border-top: 1px solid #f0f2f5; padding-top: 10px; }
+.pa-btn { font-size: 13px; color: #888; }
+.pa-btn.liked { color: #e74c3c; }
+.empty { text-align: center; padding: 60px 0; color: #bbb; font-size: 14px; }

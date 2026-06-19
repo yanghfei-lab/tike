@@ -1,0 +1,45 @@
+.page { padding: 16px; background: #f6f8fa; min-height: 100vh; }
+.title { font-size: 18px; font-weight: 700; padding: 10px 0 16px; }
+
+/* 模式选择 */
+.mode-select { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+.mode-label { font-size: 14px; color: #666; display: block; margin-bottom: 12px; font-weight: 500; }
+.mode-row { display: flex; gap: 8px; }
+.mode-item { flex: 1; text-align: center; padding: 12px 8px; border-radius: 12px; border: 2px solid #eee; cursor: pointer; }
+.mode-item.active { border-color: #f5576c; background: #fff5f7; }
+.mode-icon { font-size: 28px; display: block; }
+.mode-name { font-size: 14px; font-weight: 600; display: block; margin: 4px 0 2px; }
+.mode-desc { font-size: 11px; color: #999; display: block; }
+
+.card { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+.field { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #f2f4f6; }
+.fl { width: 110px; font-size: 14px; color: #666; }
+.fi { flex: 1; height: 36px; background: #f6f8fa; border-radius: 8px; padding: 0 10px; font-size: 14px; }
+.btn { margin-top: 14px; height: 44px; background: linear-gradient(135deg, #f093fb, #f5576c); color: #fff; font-size: 14px; border-radius: 10px; border: none; }
+.loading { text-align: center; padding: 16px; color: #f5576c; }
+
+.quick-fill-row { display: flex; gap: 8px; margin-top: 8px; }
+.quick-fill { flex: 1; text-align: center; padding: 10px 8px; background: #f0faf8; border-radius: 8px; font-size: 13px; color: #00b894; }
+.fill-tip { display: block; font-size: 12px; color: #00b894; text-align: center; margin-top: 4px; }
+
+/* 营养评估 */
+.eval-section { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+.eval-title { font-size: 14px; font-weight: 600; display: block; margin-bottom: 12px; }
+.eval-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.eval-label { width: 50px; font-size: 13px; }
+.eval-value { flex: 1; font-size: 13px; color: #333; }
+.eval-status { font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+.eval-status.ok { background: #e8f5e9; color: #4CAF50; }
+.eval-status.high { background: #fff3e0; color: #FF9800; }
+.eval-status.low { background: #e3f2fd; color: #2196F3; }
+.eval-bar { height: 6px; background: #f0f0f0; border-radius: 3px; margin-bottom: 10px; overflow: hidden; }
+.eval-fill { height: 100%; border-radius: 3px; }
+.eval-plan { display: block; font-size: 12px; color: #666; margin-top: 8px; text-align: center; }
+
+/* 建议卡片 */
+.advice-card { border-radius: 14px; padding: 20px; margin-bottom: 12px; }
+.advice-card { background: linear-gradient(135deg, #f0fcf6, #e8f8f0); }
+.advice-card.fitness { background: linear-gradient(135deg, #f0f4ff, #e8f0ff); }
+.advice-card.tips { background: linear-gradient(135deg, #fff8e1, #fff3e0); }
+.ac-icon { font-size: 32px; display: block; margin-bottom: 8px; }
+.ac-text { font-size: 15px; color: #333; line-height: 1.7; }

@@ -1,0 +1,46 @@
+.page { padding: 0 16px 100px; background: #f6f8fa; min-height: 100vh; }
+
+/* 日期选择器 */
+.date-picker-bar { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 0; }
+.dp-arrow { width: 36px; height: 36px; background: #fff; border-radius: 50%; text-align: center; line-height: 36px; font-size: 22px; color: #333; font-weight: 300; }
+.dp-center { display: flex; flex-direction: column; align-items: center; padding: 6px 20px; background: #fff; border-radius: 14px; min-width: 160px; }
+.dp-date { font-size: 18px; font-weight: 700; color: #1a1a2e; }
+.dp-week { font-size: 12px; color: #888; margin-top: 2px; }
+.dp-icon { font-size: 10px; color: #ccc; margin-top: 2px; }
+
+.day-header { text-align: center; padding: 24px 0 16px; }
+.day-date { font-size: 20px; font-weight: 700; color: #1a1a2e; }
+.day-week { font-size: 14px; color: #888; margin-left: 8px; }
+
+/* 营养总览 */
+.nutrition-overview { background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+.overview-title { font-size: 14px; color: rgba(255,255,255,0.8); margin-bottom: 12px; }
+.overview-cards { display: flex; gap: 8px; }
+.ov-card { flex: 1; text-align: center; background: rgba(255,255,255,0.15); border-radius: 10px; padding: 10px 4px; }
+.ov-val { font-size: 16px; font-weight: 700; color: #fff; display: block; }
+.ov-label { font-size: 11px; color: rgba(255,255,255,0.7); }
+
+/* 餐别 */
+.meal-section { background: #fff; border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+.meal-label { display: flex; align-items: center; padding: 12px 14px; background: #f0f4ff; border-bottom: 1px solid #e8ecf2; }
+.ml-icon { font-size: 18px; margin-right: 6px; }
+.ml-text { font-size: 16px; font-weight: 600; flex: 1; }
+.ml-summary { font-size: 13px; color: #667eea; font-weight: 600; }
+
+/* 菜品行 */
+.dish-list { padding: 4px 0; }
+.dish-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #f2f4f6; }
+.dish-row:last-child { border-bottom: none; }
+.dish-info { flex: 1; }
+.dish-cat { font-size: 11px; color: #aaa; margin-right: 6px; }
+.dish-name { font-size: 14px; color: #333; }
+.dish-nutrition { text-align: right; }
+.dn-cal { font-size: 14px; font-weight: 600; color: #e74c3c; }
+.dn-detail { font-size: 11px; color: #999; }
+
+.float-btn {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, #00b894, #00cec9); color: #fff;
+  padding: 14px 40px; border-radius: 30px; font-size: 16px; font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0,184,148,0.4);
+}

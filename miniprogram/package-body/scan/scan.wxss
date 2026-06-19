@@ -1,0 +1,40 @@
+.page { padding: 16px; background: #f6f8fa; min-height: 100vh; }
+.form-title { font-size: 22px; font-weight: 700; text-align: center; padding: 20px 0 4px; }
+.form-subtitle { font-size: 13px; color: #999; text-align: center; margin-bottom: 20px; }
+
+.form-card { background: #fff; border-radius: 16px; padding: 20px 16px; }
+
+.field-group { margin-bottom: 16px; }
+.field-label { font-size: 13px; color: #666; margin-bottom: 6px; display: block; }
+.field-input { height: 44px; background: #f6f8fa; border-radius: 10px; padding: 0 12px; font-size: 15px; }
+.picker { line-height: 44px; color: #333; }
+
+/* BMI 显示 */
+.bmi-field { margin-bottom: 8px; }
+.bmi-display { display: flex; align-items: baseline; gap: 10px; }
+.bmi-value { font-size: 36px; font-weight: 800; color: #667eea; }
+.bmi-level { font-size: 14px; color: #888; padding: 2px 10px; background: #f0f4ff; border-radius: 10px; }
+
+/* BMI 进度条 */
+.bmi-bar-wrap { margin-bottom: 16px; }
+.bmi-bar { position: relative; height: 8px; background: linear-gradient(to right, #00b894, #fdcb6e, #e17055, #d63031); border-radius: 4px; margin-bottom: 4px; }
+.bmi-dot { position: absolute; top: -4px; width: 16px; height: 16px; background: #fff; border: 3px solid #667eea; border-radius: 50%; margin-left: -8px; }
+.bmi-labels { display: flex; justify-content: space-between; font-size: 10px; color: #bbb; }
+
+.save-btn {
+  margin-top: 12px; height: 48px; background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff; font-size: 16px; font-weight: 600; border-radius: 12px; border: none;
+}
+
+.quick-actions { display: flex; gap: 12px; margin-top: 20px; }
+.qa-btn { flex: 1; background: #fff; border-radius: 12px; padding: 16px; text-align: center; font-size: 14px; color: #333; }
+.qa-icon { font-size: 24px; display: block; margin-bottom: 4px; }
+
+.latest-section { margin-top: 16px; }
+.ls-title { font-size: 14px; font-weight: 600; color: #666; display: block; margin-bottom: 8px; }
+.ls-card { background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 14px; padding: 14px; }
+.ls-date { font-size: 12px; color: rgba(255,255,255,0.7); }
+.ls-data { display: flex; gap: 16px; margin-top: 8px; }
+.ls-item { font-size: 13px; color: rgba(255,255,255,0.8); }
+.ls-val { color: #fff; font-weight: 700; font-size: 16px; }
+.ls-note { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; }

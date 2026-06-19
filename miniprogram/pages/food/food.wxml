@@ -1,0 +1,81 @@
+<view class="page">
+  <view class="banner">
+    <text class="banner-title">🍽️ 食堂管理</text>
+    <text class="banner-desc">4步完成菜谱管理与营养分析</text>
+  </view>
+
+  <!-- 模块1: 菜单上传（Excel解析+结构化） -->
+  <view class="card m1" bindtap="goUpload">
+    <view class="card-badge">01</view>
+    <view class="card-body">
+      <text class="card-icon">📤</text>
+      <view class="card-text">
+        <text class="card-title">菜单上传</text>
+        <text class="card-desc">上传 Excel → 智能解析 → 生成结构化菜谱</text>
+      </view>
+    </view>
+    <text class="card-arrow">›</text>
+  </view>
+
+  <!-- 模块2: 可选餐盘 -->
+  <view class="card m2" bindtap="goMealPlate">
+    <view class="card-badge">02</view>
+    <view class="card-body">
+      <text class="card-icon">🍽️</text>
+      <view class="card-text">
+        <text class="card-title">可选餐盘</text>
+        <text class="card-desc">点选三餐菜品 → 自动计算营养 → 是否超标一目了然</text>
+      </view>
+    </view>
+    <text class="card-arrow">›</text>
+  </view>
+
+  <!-- 模块3: 营养计算 -->
+  <view class="card m3" bindtap="goNutrition">
+    <view class="card-badge">03</view>
+    <view class="card-body">
+      <text class="card-icon">📊</text>
+      <view class="card-text">
+        <text class="card-title">营养计算</text>
+        <text class="card-desc">基于菜谱 → 热量·蛋白·脂肪·碳水</text>
+      </view>
+    </view>
+    <text class="card-arrow">›</text>
+  </view>
+
+  <!-- 模块4: AI点评 -->
+  <view class="card m4" bindtap="goAdvice">
+    <view class="card-badge">04</view>
+    <view class="card-body">
+      <text class="card-icon">💡</text>
+      <view class="card-text">
+        <text class="card-title">AI 点评</text>
+        <text class="card-desc">基于营养数据 → 智能健康饮食建议</text>
+      </view>
+    </view>
+    <text class="card-arrow">›</text>
+  </view>
+
+  <!-- 已上传的菜谱列表 -->
+  <view class="history">
+    <text class="history-title">📋 已解析菜谱</text>
+    <view wx:if="{{menus.length}}">
+      <view class="menu-item" wx:for="{{menus}}" wx:key="id">
+        <view class="mi-header" bindtap="toggleMenu" data-id="{{item.id}}">
+          <text>{{item.title}}</text>
+          <text class="mi-count">{{item.days.length}}天</text>
+          <text>{{item._open ? '▼' : '▶'}}</text>
+        </view>
+        <view class="mi-days" wx:if="{{item._open}}">
+          <view class="mi-day" wx:for="{{item.days}}" wx:for-item="day" wx:key="date" bindtap="goDay" data-date="{{day.date}}">
+            <text>{{day.date}} {{day.dayOfWeek}}</text>
+            <text class="mi-go">营养详情 ›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <text>暂无菜谱，点击模块01上传Excel</text>
+    </view>
+  </view>
+</view>

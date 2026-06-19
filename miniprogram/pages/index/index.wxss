@@ -1,0 +1,30 @@
+.container { padding: 40rpx; }
+.hero { text-align: center; padding: 60rpx 0 40rpx; }
+.hero-title { font-size: 64rpx; font-weight: 700; color: #00B578; display: block; }
+.hero-sub { font-size: 28rpx; color: #6B7280; margin-top: 10rpx; display: block; }
+
+/* AI推荐 Banner */
+.ai-banner {
+  background: linear-gradient(135deg, #00B578 0%, #10B981 100%);
+  border-radius: 20rpx; padding: 28rpx 24rpx; margin-bottom: 32rpx;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 6rpx 24rpx rgba(0,181,120,0.25);
+}
+.ai-banner-content { display: flex; align-items: center; flex: 1; }
+.ai-banner-icon { font-size: 56rpx; margin-right: 20rpx; }
+.ai-banner-text { flex: 1; }
+.ai-banner-title { font-size: 34rpx; font-weight: 700; color: #FFFFFF; display: block; }
+.ai-banner-desc { font-size: 24rpx; color: rgba(255,255,255,0.85); margin-top: 4rpx; display: block; }
+.ai-banner-arrow { font-size: 40rpx; color: rgba(255,255,255,0.7); }
+
+.quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 20rpx; }
+.action-card {
+  padding: 30rpx 20rpx; border-radius: 20rpx; text-align: center;
+}
+.action-card.green { background: #E8F8F0; }
+.action-card.blue { background: #E6F1FB; }
+.action-card.amber { background: #FAEEDA; }
+.action-card.coral { background: #FAECE7; }
+.action-icon { font-size: 48rpx; display: block; margin-bottom: 12rpx; }
+.action-title { font-size: 28rpx; font-weight: 600; display: block; margin-bottom: 6rpx; }
+.action-desc { font-size: 22rpx; color: #6B7280; display: block; }

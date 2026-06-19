@@ -1,0 +1,76 @@
+<view class="page">
+  <view class="form-title">📊 体重管理</view>
+  <view class="form-subtitle">每日记录身体数据，跟踪变化趋势</view>
+
+  <view class="form-card">
+    <view class="field-group">
+      <text class="field-label">身高 (cm)</text>
+      <input class="field-input" type="digit" placeholder="例如: 170" value="{{height}}" bindinput="onHeightInput" />
+    </view>
+
+    <view class="field-group">
+      <text class="field-label">体重 (kg)</text>
+      <input class="field-input" type="digit" placeholder="例如: 70.5" value="{{weight}}" bindinput="onWeightInput" />
+    </view>
+
+    <view class="field-group bmi-field">
+      <text class="field-label">BMI</text>
+      <view class="bmi-display">
+        <text class="bmi-value">{{bmi || '--'}}</text>
+        <text class="bmi-level" wx:if="{{bmi}}">{{bmiLevel}}</text>
+      </view>
+    </view>
+
+    <!-- BMI 进度条 -->
+    <view class="bmi-bar-wrap" wx:if="{{bmi}}">
+      <view class="bmi-bar">
+        <view class="bmi-fill" style="width:{{bmiPercent}}%"></view>
+        <view class="bmi-dot" style="left:{{bmiPercent}}%"></view>
+      </view>
+      <view class="bmi-labels">
+        <text>偏瘦</text><text>正常</text><text>偏胖</text><text>肥胖</text>
+      </view>
+    </view>
+
+    <view class="field-group">
+      <text class="field-label">测量日期</text>
+      <picker mode="date" value="{{recordedAt}}" bindchange="onDateChange">
+        <view class="field-input picker">{{recordedAt || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <view class="field-group">
+      <text class="field-label">备注 (选填)</text>
+      <input class="field-input" placeholder="如：晨起空腹" value="{{note}}" bindinput="onNoteInput" />
+    </view>
+
+    <button class="save-btn" bindtap="save">保存记录</button>
+  </view>
+
+  <!-- 最新记录 -->
+  <view class="latest-section" wx:if="{{latest}}">
+    <text class="ls-title">📌 最新记录</text>
+    <view class="ls-card">
+      <view class="ls-row">
+        <text class="ls-date">{{latest.recordedAt}}</text>
+      </view>
+      <view class="ls-data">
+        <text class="ls-item">体重 <text class="ls-val">{{latest.weight}}kg</text></text>
+        <text class="ls-item">BMI <text class="ls-val">{{latest.bmi}}</text></text>
+        <text class="ls-item" wx:if="{{latest.height}}">身高 <text class="ls-val">{{latest.height}}cm</text></text>
+      </view>
+      <text class="ls-note" wx:if="{{latest.note}}">{{latest.note}}</text>
+    </view>
+  </view>
+
+  <view class="quick-actions">
+    <view class="qa-btn" bindtap="goHistory">
+      <text class="qa-icon">📈</text>
+      <text>趋势图表</text>
+    </view>
+    <view class="qa-btn" bindtap="goCamera">
+      <text class="qa-icon">📷</text>
+      <text>拍照识别</text>
+    </view>
+  </view>
+</view>

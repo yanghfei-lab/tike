@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="form-card">
+    <textarea class="content-input" placeholder="分享你的健身心得..." value="{{content}}" bindinput="onContentInput" maxlength="500" auto-height></textarea>
+
+    <!-- 图片选择 -->
+    <view class="image-area">
+      <view class="img-item" wx:for="{{images}}" wx:key="*this">
+        <image class="img-preview" src="{{item}}" mode="aspectFill"></image>
+        <view class="img-del" bindtap="removeImage" data-idx="{{index}}">✕</view>
+      </view>
+      <view class="img-add" wx:if="{{images.length < 9}}" bindtap="chooseImage">
+        <text class="add-icon">+</text>
+        <text class="add-label">{{images.length}}/9</text>
+      </view>
+    </view>
+
+    <button class="publish-btn" bindtap="publish" disabled="{{!content && images.length===0}}">
+      发布动态
+    </button>
+  </view>
+</view>

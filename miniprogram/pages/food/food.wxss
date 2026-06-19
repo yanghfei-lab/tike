@@ -1,0 +1,31 @@
+.page { padding: 12px 14px 30px; background: #f6f8fa; min-height: 100vh; }
+.banner { padding: 16px 0 12px; }
+.banner-title { font-size: 22px; font-weight: 700; }
+.banner-desc { font-size: 12px; color: #aaa; margin-left: 6px; }
+
+/* 4大模块卡片 */
+.card { display: flex; align-items: center; background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+.card-badge { width: 26px; height: 26px; border-radius: 8px; color: #fff; font-size: 12px; font-weight: 700; text-align: center; line-height: 26px; margin-right: 14px; flex-shrink: 0; }
+.m1 .card-badge { background: #00b894; }
+.m2 .card-badge { background: #0984e3; }
+.m3 .card-badge { background: #6c5ce7; }
+.m4 .card-badge { background: #e17055; }
+
+.card-body { display: flex; align-items: center; flex: 1; }
+.card-icon { font-size: 28px; margin-right: 12px; }
+.card-text { display: flex; flex-direction: column; }
+.card-title { font-size: 15px; font-weight: 600; }
+.card-desc { font-size: 11px; color: #999; margin-top: 2px; }
+.card-arrow { font-size: 20px; color: #ccc; }
+
+/* 历史菜谱 */
+.history { background: #fff; border-radius: 14px; padding: 12px; margin-top: 6px; }
+.history-title { font-size: 15px; font-weight: 600; padding: 4px 0 8px; display: block; }
+.menu-item { border-bottom: 1px solid #f0f2f5; }
+.menu-item:last-child { border-bottom: none; }
+.mi-header { display: flex; align-items: center; padding: 12px 4px; font-size: 14px; }
+.mi-count { margin-left: auto; margin-right: 8px; font-size: 11px; color: #00b894; background: #f0fdf4; padding: 2px 8px; border-radius: 10px; }
+.mi-days { padding: 0 4px 8px; }
+.mi-day { display: flex; justify-content: space-between; padding: 8px 8px; font-size: 13px; border-top: 1px solid #f8f9fa; color: #555; }
+.mi-go { color: #0984e3; }
+.empty { text-align: center; padding: 30px 0; color: #bbb; font-size: 13px; }

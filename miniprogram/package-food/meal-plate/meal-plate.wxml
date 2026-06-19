@@ -1,0 +1,102 @@
+<view class="page">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-title">📋 {{date}} 可选餐盘</text>
+    <text class="header-desc">点选你要吃的菜品，自动计算每日营养摄入</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading"><text>加载中...</text></view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{meals.length === 0}}" class="empty">
+    <text>该日期暂无菜谱数据</text>
+    <text class="empty-sub">请先上传菜单</text>
+  </view>
+
+  <!-- 三餐列表 -->
+  <view wx:else class="meal-list">
+    <view class="meal-section" wx:for="{{meals}}" wx:for-item="meal" wx:key="mealType">
+      <view class="meal-header">
+        <text class="meal-label">{{meal.mealType}}</text>
+        <text class="meal-count">{{meal.dishes.length}}道菜</text>
+      </view>
+      <view class="dish-list">
+        <view
+          class="dish-item {{selectedMap[dish._id + '_' + dish.mealType] ? 'selected' : ''}}"
+          wx:for="{{meal.dishes}}"
+          wx:for-item="dish"
+          wx:key="_id"
+          bindtap="toggleDish"
+          data-dish="{{dish}}"
+        >
+          <view class="dish-check">
+            <view class="check-box {{selectedMap[dish._id + '_' + dish.mealType] ? 'checked' : ''}}">
+              <text wx:if="{{selectedMap[dish._id + '_' + dish.mealType]}}">✓</text>
+            </view>
+          </view>
+          <view class="dish-info">
+            <text class="dish-name">{{dish.dishName}}</text>
+            <text class="dish-nut">{{dish.calories}}kcal · 蛋白{{dish.protein}}g · 脂肪{{dish.fat}}g · 碳水{{dish.carbs}}g</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-actions">
+    <view class="action-row">
+      <view class="btn btn-outline" bindtap="clearPlate">清空</view>
+      <view class="btn btn-outline" bindtap="selectAll">全选</view>
+    </view>
+  </view>
+
+  <!-- 餐盘面板（粘性底部） -->
+  <view class="plate-panel {{showPlate ? 'active' : ''}}">
+    <view class="plate-header" bindtap="setData" data-key="showPlate" data-value="{{showPlate ? false : true}}">
+      <text class="plate-title">🍽️ 我的餐盘（{{plate.length}}道菜）</text>
+      <text class="plate-toggle">{{showPlate ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+
+    <view wx:if="{{showPlate}}" class="plate-body">
+      <!-- 已选菜品 -->
+      <view class="plate-items">
+        <view class="plate-item" wx:for="{{plate}}" wx:key="_key">
+          <text class="pi-meal">{{item.mealType}}</text>
+          <text class="pi-name">{{item.dishName}}</text>
+          <text class="pi-cal">{{item.calories}}kcal</text>
+        </view>
+      </view>
+
+      <!-- 营养对照 -->
+      <view class="nutrition-compare">
+        <view class="nc-item {{isOver(plateNutrition.calories, targets.calories) ? 'over' : ''}}">
+          <text class="nc-label">热量</text>
+          <text class="nc-val">{{plateNutrition.calories}}<text class="nc-unit">/{{targets.calories}}kcal</text></text>
+          <view class="nc-bar"><view class="nc-fill" style="width:{{pct(plateNutrition.calories, targets.calories)}}%"></view></view>
+        </view>
+        <view class="nc-item {{isOver(plateNutrition.protein, targets.protein) ? 'over' : ''}}">
+          <text class="nc-label">蛋白质</text>
+          <text class="nc-val">{{plateNutrition.protein}}<text class="nc-unit">/{{targets.protein}}g</text></text>
+          <view class="nc-bar"><view class="nc-fill fill-green" style="width:{{pct(plateNutrition.protein, targets.protein)}}%"></view></view>
+        </view>
+        <view class="nc-item {{isOver(plateNutrition.fat, targets.fat) ? 'over' : ''}}">
+          <text class="nc-label">脂肪</text>
+          <text class="nc-val">{{plateNutrition.fat}}<text class="nc-unit">/{{targets.fat}}g</text></text>
+          <view class="nc-bar"><view class="nc-fill fill-amber" style="width:{{pct(plateNutrition.fat, targets.fat)}}%"></view></view>
+        </view>
+        <view class="nc-item {{isOver(plateNutrition.carbs, targets.carbs) ? 'over' : ''}}">
+          <text class="nc-label">碳水</text>
+          <text class="nc-val">{{plateNutrition.carbs}}<text class="nc-unit">/{{targets.carbs}}g</text></text>
+          <view class="nc-bar"><view class="nc-fill fill-blue" style="width:{{pct(plateNutrition.carbs, targets.carbs)}}%"></view></view>
+        </view>
+      </view>
+
+      <!-- 超标警告 -->
+      <view wx:if="{{isOver(plateNutrition.calories, targets.calories) || isOver(plateNutrition.fat, targets.fat) || isOver(plateNutrition.carbs, targets.carbs)}}" class="over-warning">
+        <text>⚠️ 部分营养摄入超标，建议适当减少高热量/高脂/高碳水的菜品</text>
+      </view>
+    </view>
+  </view>
+</view>

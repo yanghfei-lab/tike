@@ -1,0 +1,164 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./tike.db"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  openId    String   @unique
+  nickname  String   @default("健身达人")
+  avatarUrl String?
+  phone     String?
+  signature String   @default("坚持就是胜利")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Menu {
+  id        String    @id @default(uuid())
+  title     String
+  startDate String
+  endDate   String
+  weekNum   Int?
+  createdAt DateTime  @default(now())
+  days      MenuDay[]
+}
+
+model MenuDay {
+  id        String     @id @default(uuid())
+  menuId    String
+  menu      Menu       @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  date      String
+  dayOfWeek String     // 星期一~星期日
+  dayIndex  Int        // 0=周一, 1=周二, ...
+  createdAt DateTime   @default(now())
+  items     MenuItem[]
+
+  @@index([menuId])
+}
+
+model MenuItem {
+  id        String     @id @default(uuid())
+  dayId     String
+  day       MenuDay    @relation(fields: [dayId], references: [id], onDelete: Cascade)
+  category  String     // breakfast 早点 / lunch 午餐 / staple 主食 / fruit 水果 / soup 汤 / drink 饮品
+  name      String
+  sortOrder Int        @default(0)
+  createdAt DateTime   @default(now())
+
+  @@index([dayId, category])
+}
+
+model DishNutrition {
+  id        String   @id @default(uuid())
+  dishName  String   @unique
+  calories  Float    // kcal per serving (150g)
+  protein   Float    // g
+  fat       Float    // g
+  carbs     Float    // g
+  fiber     Float?   // g
+  servingSize String @default("150g")
+  source    String   @default("database")  // database / llm
+  createdAt DateTime @default(now())
+}
+
+model UserMeal {
+  id        String   @id @default(uuid())
+  openId    String
+  date      String
+  mealType  String   // breakfast / lunch
+  totalCal  Float    @default(0)
+  totalProtein Float @default(0)
+  totalFat  Float   @default(0)
+  totalCarbs Float  @default(0)
+  itemNames String   // JSON array: ["宫保鸡丁","蒜蓉油麦菜"]
+  itemIds   String   // JSON array: ["uuid1","uuid2"]
+  createdAt DateTime @default(now())
+
+  @@index([openId, date])
+}
+
+model BodyMetric {
+  id          String   @id @default(uuid())
+  openId      String
+  weight      Float?   // 体重 kg
+  height      Float?   // 身高 cm
+  bmi         Float?   // BMI
+  bodyFat     Float?   // 体脂率 %
+  muscle      Float?   // 肌肉量 kg
+  water       Float?   // 水分 %
+  bone        Float?   // 骨量 kg
+  bmr         Float?   // 基础代谢 kcal
+  visceralFat Int?     // 内脏脂肪等级
+  photoUrl    String?  // 秤面照片
+  note        String?  // 备注
+  recordedAt  String   // 测量日期 YYYY-MM-DD
+  createdAt   DateTime @default(now())
+
+  @@index([openId, recordedAt])
+}
+
+model Exercise {
+  id          String   @id @default(uuid())
+  name        String
+  category    String   // 胸/背/腿/肩/手臂/核心/有氧/拉伸
+  description String?
+  muscleGroup String?
+  equipment   String?
+  difficulty  Int?     // 1-3
+  tips        String?  // JSON array
+  createdAt   DateTime @default(now())
+}
+
+model Post {
+  id           String    @id @default(uuid())
+  openId       String
+  nickname     String    @default("用户")
+  avatarUrl    String?   // 头像
+  content      String?
+  images       String?   // JSON array
+  type         String    @default("post")  // post=动态 / checkin=打卡
+  likeCount    Int       @default(0)
+  commentCount Int       @default(0)
+  createdAt    DateTime  @default(now())
+  
+  comments     Comment[]
+  likes        Like[]
+
+  @@index([createdAt])
+  @@index([openId, type])
+}
+
+model Checkin {
+  id        String   @id @default(uuid())
+  openId    String
+  date      String   // YYYY-MM-DD
+  content   String?  // 打卡心情
+  createdAt DateTime @default(now())
+
+  @@unique([openId, date])
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  openId    String
+  nickname  String   @default("用户")
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model Like {
+  id        String   @id @default(uuid())
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  openId    String
+  createdAt DateTime @default(now())
+
+  @@unique([postId, openId])
+}

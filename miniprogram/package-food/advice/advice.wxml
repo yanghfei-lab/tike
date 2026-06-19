@@ -1,0 +1,92 @@
+<view class="page">
+  <view class="title">💡 AI 饮食建议</view>
+
+  <!-- 模式选择 -->
+  <view class="mode-select">
+    <text class="mode-label">选择用餐模式</text>
+    <view class="mode-row">
+      <view class="mode-item {{mealMode==='jianzhi'?'active':''}}" bindtap="setMode" data-mode="jianzhi">
+        <text class="mode-icon">🔥</text>
+        <text class="mode-name">减脂餐</text>
+        <text class="mode-desc">控制热量，低脂高纤</text>
+      </view>
+      <view class="mode-item {{mealMode==='zengji'?'active':''}}" bindtap="setMode" data-mode="zengji">
+        <text class="mode-icon">💪</text>
+        <text class="mode-name">增肌餐</text>
+        <text class="mode-desc">高蛋白，热量盈余</text>
+      </view>
+      <view class="mode-item {{mealMode==='junheng'?'active':''}}" bindtap="setMode" data-mode="junheng">
+        <text class="mode-icon">🥗</text>
+        <text class="mode-name">均衡餐</text>
+        <text class="mode-desc">参考膳食指南标准</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 营养输入 -->
+  <view class="card">
+    <view class="field">
+      <text class="fl">今日热量 (kcal)</text>
+      <input class="fi" type="digit" placeholder="如: 2395" value="{{cal}}" bindinput="onCal" />
+    </view>
+    <view class="field">
+      <text class="fl">蛋白质 (g)</text>
+      <input class="fi" type="digit" placeholder="如: 102" value="{{protein}}" bindinput="onProtein" />
+    </view>
+    <view class="field">
+      <text class="fl">脂肪 (g)</text>
+      <input class="fi" type="digit" placeholder="如: 114" value="{{fat}}" bindinput="onFat" />
+    </view>
+    <view class="field">
+      <text class="fl">碳水 (g)</text>
+      <input class="fi" type="digit" placeholder="如: 242" value="{{carbs}}" bindinput="onCarbs" />
+    </view>
+
+    <button class="btn" bindtap="getAdvice" wx:if="{{!loading}}">获取AI建议</button>
+    <view class="loading" wx:if="{{loading}}">AI分析中...</view>
+
+    <!-- 快捷填充 -->
+    <view class="quick-fill-row">
+      <view class="quick-fill" bindtap="fillToday">
+        <text>📋 今日菜谱</text>
+      </view>
+      <view class="quick-fill" bindtap="fillPersonal">
+        <text>👤 个人选餐</text>
+      </view>
+    </view>
+    <text wx:if="{{todayFilled}}" class="fill-tip">✓ 已填充今日全部菜谱数据</text>
+    <text wx:if="{{personalFilled}}" class="fill-tip">✓ 已填充个人选餐数据（仅你选择的菜品）</text>
+  </view>
+
+  <!-- 营养评估 -->
+  <view class="eval-section" wx:if="{{evaluation}}">
+    <text class="eval-title">📊 营养评估（{{mealMode==='jianzhi'?'减脂':mealMode==='zengji'?'增肌':'均衡'}}标准）</text>
+    <view class="eval-item" wx:for="{{['cal','protein','fat','carbs']}}" wx:key="*this">
+      <view class="eval-row">
+        <text class="eval-label">{{item==='cal'?'热量':item==='protein'?'蛋白质':item==='fat'?'脂肪':'碳水'}}</text>
+        <text class="eval-value">{{evaluation[item].value}}/{{evaluation[item].target}}{{item==='cal'?'kcal':'g'}}</text>
+        <text class="eval-status {{evaluation[item].status==='正常'?'ok':evaluation[item].status==='偏高'?'high':'low'}}">{{evaluation[item].status}}</text>
+      </view>
+      <view class="eval-bar">
+        <view class="eval-fill" style="width: {{Math.min(evaluation[item].pct, 100)}}%; background: {{evaluation[item].status==='正常'?'#4CAF50':evaluation[item].status==='偏高'?'#FF9800':'#2196F3'}}"></view>
+      </view>
+    </view>
+    <text class="eval-plan" wx:if="{{mealPlan}}">三餐建议配比：{{mealPlan}}</text>
+  </view>
+
+  <!-- 建议结果 -->
+  <view class="advice-card" wx:if="{{advice}}">
+    <text class="ac-icon">💡</text>
+    <text class="ac-text">{{advice}}</text>
+  </view>
+
+  <view class="advice-card fitness" wx:if="{{fitnessAdvice}}">
+    <text class="ac-icon">🏋️</text>
+    <text class="ac-text">{{fitnessAdvice}}</text>
+  </view>
+
+  <view class="advice-card tips" wx:if="{{tips}}">
+    <text class="ac-icon">📌</text>
+    <text class="ac-text">{{tips}}</text>
+  </view>
+</view>

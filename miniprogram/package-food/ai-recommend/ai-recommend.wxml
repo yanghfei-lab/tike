@@ -1,0 +1,78 @@
+<view class="page">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-title">🤖 AI 推荐今日搭配</text>
+    <text class="header-sub">{{date}} 食堂菜谱为你定制</text>
+  </view>
+
+  <!-- 加载 -->
+  <view wx:if="{{loading}}" class="loading">正在智能分析菜谱...请稍候</view>
+
+  <!-- 空/错误 -->
+  <view wx:elif="{{message && combinations.length === 0}}" class="empty">
+    <text>{{message}}</text>
+    <view class="btn btn-primary" bindtap="retry" style="margin-top: 20rpx;">重新加载</view>
+  </view>
+
+  <!-- 搭配列表 -->
+  <view wx:else class="combo-list">
+    <view
+      class="combo-card {{expanded === index ? 'expanded' : ''}}"
+      wx:for="{{combinations}}"
+      wx:for-item="combo"
+      wx:key="name"
+      wx:for-index="index"
+    >
+      <!-- 卡片头部 -->
+      <view class="combo-header" bindtap="toggleExpand" data-index="{{index}}">
+        <text class="combo-label">{{combo.label}}</text>
+        <text class="combo-desc">{{combo.desc}}</text>
+        <view class="combo-summary">
+          <text class="cs-item">{{combo.nutrition.calories}}kcal</text>
+          <text class="cs-item">蛋白{{combo.nutrition.protein}}g</text>
+          <text class="cs-item">脂肪{{combo.nutrition.fat}}g</text>
+          <text class="cs-item">碳水{{combo.nutrition.carbs}}g</text>
+        </view>
+        <text class="combo-arrow">{{expanded === index ? '收起 ▲' : '展开 ▼'}}</text>
+      </view>
+
+      <!-- 展开详情 -->
+      <view wx:if="{{expanded === index}}" class="combo-body">
+        <view class="meal-block" wx:for="{{combo.meals}}" wx:for-item="meal" wx:key="mealType">
+          <view class="meal-tag">{{meal.mealType}}</view>
+          <view class="dish-tags">
+            <text class="dish-tag" wx:for="{{meal.dishes}}" wx:for-item="dish" wx:key="_id">{{dish.name}} <text class="dish-cal">({{dish.calories}}kcal)</text></text>
+          </view>
+        </view>
+
+        <!-- 营养分析 -->
+        <view class="nutrition-analysis">
+          <text class="na-title">营养汇总</text>
+          <view class="na-grid">
+            <view class="na-item">
+              <text class="na-val">{{combo.nutrition.calories}}</text>
+              <text class="na-label">热量(kcal)</text>
+            </view>
+            <view class="na-item">
+              <text class="na-val">{{combo.nutrition.protein}}</text>
+              <text class="na-label">蛋白质(g)</text>
+            </view>
+            <view class="na-item">
+              <text class="na-val">{{combo.nutrition.fat}}</text>
+              <text class="na-label">脂肪(g)</text>
+            </view>
+            <view class="na-item">
+              <text class="na-val">{{combo.nutrition.carbs}}</text>
+              <text class="na-label">碳水(g)</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 应用按钮 -->
+        <view class="apply-btn" bindtap="applyCombination" data-index="{{index}}">
+          <text>应用此搭配 → 去选餐</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

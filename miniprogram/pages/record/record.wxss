@@ -1,0 +1,18 @@
+.page { padding: 16px; background: #f6f8fa; min-height: 100vh; }
+.header { text-align: center; padding: 20px 0; }
+.title { font-size: 22px; font-weight: 700; }
+.subtitle { font-size: 13px; color: #999; }
+
+.action-cards { display: flex; gap: 10px; margin-top: 16px; }
+.acard { flex: 1; background: #fff; border-radius: 14px; padding: 20px 12px; text-align: center; }
+.ac-icon { font-size: 30px; display: block; margin-bottom: 6px; }
+.ac-title { font-size: 14px; font-weight: 600; }
+.ac-desc { font-size: 11px; color: #aaa; margin-top: 2px; }
+
+.latest { margin-top: 20px; }
+.latest-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.latest-card { background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 14px; padding: 16px; }
+.lt-date { font-size: 12px; color: rgba(255,255,255,0.7); }
+.lt-data { display: flex; gap: 16px; margin-top: 8px; }
+.ld-item { font-size: 13px; color: rgba(255,255,255,0.8); }
+.ld-val { color: #fff; font-weight: 700; font-size: 15px; }

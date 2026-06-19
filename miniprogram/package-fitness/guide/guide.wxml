@@ -1,0 +1,114 @@
+<view class="page">
+  <view class="tab-bar">
+    <text class="tab {{tab==='daily'?'active':''}}" bindtap="switchTab" data-tab="daily">今日训练</text>
+    <text class="tab {{tab==='library'?'active':''}}" bindtap="switchTab" data-tab="library">动作库</text>
+  </view>
+
+  <!-- 今日训练计划（基于菜谱） -->
+  <block wx:if="{{tab==='daily'}}">
+    <!-- 日期选择器 -->
+    <view class="date-picker-row">
+      <view class="dpr-arrow" bindtap="prevDay">‹</view>
+      <picker mode="date" value="{{planDate}}" bindchange="onDateChange">
+        <view class="dpr-center">
+          <text class="dpr-date">{{planDate}}</text>
+          <text class="dpr-icon">▼</text>
+        </view>
+      </picker>
+      <view class="dpr-arrow" bindtap="nextDay">›</view>
+    </view>
+
+    <view wx:if="{{loading}}"><view class="loading">分析当日菜谱中...</view></view>
+
+    <!-- 年龄段选择 -->
+    <view class="age-row">
+      <text class="age-label">年龄段</text>
+      <scroll-view scroll-x class="age-scroll">
+        <text class="age-tag {{ageGroup===item?'active':''}}" wx:for="{{ageGroups}}" wx:key="*this" bindtap="switchAge" data-age="{{item}}">{{item}}</text>
+      </scroll-view>
+    </view>
+
+    <block wx:if="{{plan}}">
+      <!-- 营养数据 -->
+      <view class="nutrition-preview">
+        <text class="np-title">{{planDate}} 摄入</text>
+        <view class="np-cards">
+          <text class="np-item">热量 {{plan.nutritionTotal.cal}}kcal</text>
+          <text class="np-item">蛋白 {{plan.nutritionTotal.protein}}g</text>
+          <text class="np-item">脂肪 {{plan.nutritionTotal.fat}}g</text>
+          <text class="np-item">碳水 {{plan.nutritionTotal.carbs}}g</text>
+        </view>
+      </view>
+
+      <!-- 训练计划 -->
+      <view class="plan-card" wx:if="{{plan.plan}}">
+        <text class="pc-header">🏋️ {{plan.plan.intensity}}强度 · {{plan.plan.duration}}分钟</text>
+        <text class="pc-analysis">{{plan.plan.analysis}}</text>
+
+        <view class="plan-block">
+          <text class="pb-title">热身</text>
+          <view class="pb-item" wx:for="{{plan.plan.warmup}}" wx:key="name">
+            <text>🔥 {{item.name}} - {{item.duration}}</text>
+          </view>
+        </view>
+
+        <view class="plan-block">
+          <text class="pb-title">有氧</text>
+          <view class="pb-item" wx:for="{{plan.plan.cardio}}" wx:key="name">
+            <text>🏃 {{item.name}} - {{item.duration}}</text>
+            <text class="pb-tips" wx:if="{{item.tips}}">{{item.tips}}</text>
+          </view>
+        </view>
+
+        <view class="plan-block">
+          <text class="pb-title">力量训练</text>
+          <view class="pb-item" wx:for="{{plan.plan.strength}}" wx:key="name">
+            <text>💪 {{item.name}}</text>
+            <text class="pb-detail">{{item.sets}} × {{item.reps}}</text>
+            <text class="pb-tips" wx:if="{{item.tips}}">{{item.tips}}</text>
+          </view>
+        </view>
+
+        <view class="plan-block">
+          <text class="pb-title">拉伸</text>
+          <view class="pb-item" wx:for="{{plan.plan.stretch}}" wx:key="name">
+            <text>🧘 {{item.name}} - {{item.duration}}</text>
+          </view>
+        </view>
+
+        <view class="plan-tips-box" wx:if="{{plan.plan.tips}}">
+          <text>💡 {{plan.plan.tips}}</text>
+        </view>
+      </view>
+      <view class="no-plan" wx:else>
+        <text>{{plan.message || '暂无训练计划'}}</text>
+      </view>
+    </block>
+  </block>
+
+  <!-- 动作库 -->
+  <block wx:if="{{tab==='library'}}">
+    <scroll-view scroll-x class="cat-scroll">
+      <text class="cat-tag {{selCat===''?'active':''}}" bindtap="filterCat" data-cat="">全部</text>
+      <text class="cat-tag {{selCat===item?'active':''}}" wx:for="{{categories}}" wx:key="*this" bindtap="filterCat" data-cat="{{item}}">{{item}}</text>
+    </scroll-view>
+
+    <view class="ex-card" wx:for="{{filteredExercises}}" wx:key="name">
+      <text class="ex-name">{{item.name}}</text>
+      <text class="ex-cat">{{item.category}} · {{item.difficulty === 1 ? '初级' : item.difficulty === 2 ? '中级' : '高级'}} · {{item.sets}}</text>
+      <text class="ex-desc" wx:if="{{item.description}}">{{item.description}}</text>
+      <view wx:if="{{item.targetMuscles}}" class="ex-muscle">
+        <text>🎯 目标肌群：{{item.targetMuscles}}</text>
+      </view>
+      <view wx:if="{{item.commonMistakes}}" class="ex-mistake">
+        <text>⚠️ 常见错误：{{item.commonMistakes}}</text>
+      </view>
+      <text class="ex-tips" wx:if="{{item.tips}}">💡 {{item.tips}}</text>
+      <view wx:if="{{item.videoUrl}}" class="ex-video" bindtap="watchVideo" data-url="{{item.videoUrl}}">
+        <text>▶ 观看教学视频</text>
+      </view>
+    </view>
+  </block>
+
+  <button class="coach-btn" bindtap="goCoach">🤖 AI 教练对话</button>
+</view>

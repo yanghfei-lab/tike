@@ -1,0 +1,14 @@
+page {
+  --primary: #00B578;
+  --primary-light: #E8F8F0;
+  --danger: #E24B4A;
+  --warning: #EF9F27;
+  --text: #1A1A2E;
+  --text-secondary: #6B7280;
+  --bg: #F5F7FA;
+  --card: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  color: var(--text);
+  background: var(--bg);
+}

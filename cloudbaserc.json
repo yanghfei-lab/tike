@@ -1,0 +1,16 @@
+{
+  "envId": "tike-d6g2kb17ee5697213",
+  "functionRoot": "./cloudfunctions",
+  "functions": [
+    { "name": "parseMenu", "timeout": 120, "handler": "index.main", "runtime": "Nodejs18.15", "installDependency": true },
+    { "name": "getDayMenu", "timeout": 15, "handler": "index.main", "runtime": "Nodejs18.15", "installDependency": true },
+    { "name": "login", "timeout": 10, "handler": "index.main", "runtime": "Nodejs18.15", "installDependency": true },
+    { "name": "selectMeal", "timeout": 30, "handler": "index.main", "runtime": "Nodejs18.15", "installDependency": true },
+    { "name": "getDayMeals", "timeout": 15, "handler": "index.main", "runtime": "Nodejs18.15", "installDependency": true },
+    { "name": "getExercises", "timeout": 15, "handler": "index.main", "runtime": "Nodejs18.15", "installDependency": true },
+    { "name": "getDailyPlan", "timeout": 15, "handler": "index.main", "runtime": "Nodejs18.15", "installDependency": true },
+    { "name": "recognizeFood", "timeout": 60, "handler": "index.main", "runtime": "Nodejs18.15", "installDependency": true },
+    { "name": "generateAdvice", "timeout": 30, "handler": "index.main", "runtime": "Nodejs18.15", "installDependency": true },
+    { "name": "recommendMeals", "timeout": 15, "handler": "index.main", "runtime": "Nodejs18.15", "installDependency": true }
+  ]
+}

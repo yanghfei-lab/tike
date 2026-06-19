@@ -1,0 +1,66 @@
+.page { padding: 0 16px 100px; background: #f6f8fa; min-height: 100vh; }
+.tab-bar { display: flex; gap: 12px; padding: 16px 0; }
+.tab-bar .tab { padding: 8px 20px; border-radius: 20px; background: #fff; font-size: 14px; color: #666; }
+.tab-bar .tab.active { background: #00b894; color: #fff; }
+
+.plan-date-row { display: flex; align-items: center; margin-bottom: 12px; }
+.plan-date { font-size: 16px; font-weight: 600; }
+.plan-refresh { margin-left: auto; font-size: 13px; color: #667eea; }
+
+/* 日期选择器 */
+.date-picker-row { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 0 12px; }
+.dpr-arrow { width: 32px; height: 32px; background: #fff; border-radius: 50%; text-align: center; line-height: 32px; font-size: 20px; color: #333; }
+.dpr-center { background: #fff; border-radius: 12px; padding: 6px 18px; display: flex; align-items: center; gap: 4px; }
+.dpr-date { font-size: 16px; font-weight: 700; }
+.dpr-icon { font-size: 10px; color: #ccc; }
+
+/* 年龄段选择 */
+.age-row { display: flex; align-items: center; gap: 10px; padding: 4px 0 10px; }
+.age-label { font-size: 13px; color: #666; white-space: nowrap; }
+.age-scroll { white-space: nowrap; display: flex; gap: 8px; }
+.age-tag { display: inline-block; padding: 6px 14px; background: #fff; border-radius: 16px; font-size: 12px; color: #666; }
+.age-tag.active { background: #e17055; color: #fff; }
+.loading { text-align: center; padding: 60px 0; color: #999; }
+
+.nutrition-preview { background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+.np-title { font-size: 13px; color: rgba(255,255,255,0.8); }
+.np-cards { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.np-item { font-size: 12px; background: rgba(255,255,255,0.15); color: #fff; padding: 4px 10px; border-radius: 10px; }
+
+.plan-card { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+.pc-header { font-size: 17px; font-weight: 700; color: #e17055; }
+.pc-analysis { font-size: 13px; color: #888; margin: 8px 0 14px; }
+
+.plan-block { margin-bottom: 14px; }
+.pb-title { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 6px; padding-left: 4px; border-left: 3px solid #00b894; }
+.pb-item { padding: 6px 0 6px 12px; }
+.pb-item text { font-size: 13px; color: #555; display: block; }
+.pb-detail { font-size: 12px; color: #888; }
+.pb-tips { font-size: 11px; color: #aaa; margin-top: 2px; }
+
+.plan-tips-box { background: #f0fcf6; border-radius: 10px; padding: 12px; margin-top: 8px; font-size: 13px; color: #00b894; }
+.no-plan { text-align: center; padding: 60px 0; color: #bbb; }
+
+/* 动作库 */
+.cat-scroll { white-space: nowrap; padding: 10px 0; }
+.cat-tag { display: inline-block; padding: 6px 14px; margin-right: 8px; border-radius: 16px; background: #fff; font-size: 13px; color: #666; }
+.cat-tag.active { background: #667eea; color: #fff; }
+
+.ex-card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+.ex-name { font-size: 15px; font-weight: 600; }
+.ex-cat { font-size: 11px; color: #aaa; margin: 4px 0; }
+.ex-desc { font-size: 13px; color: #666; margin-top: 4px; }
+.ex-tips { font-size: 12px; color: #00b894; margin-top: 4px; }
+
+.coach-btn { position: fixed; bottom: 20px; left: 16px; right: 16px; height: 48px; background: linear-gradient(135deg, #f093fb, #f5576c); color: #fff; font-size: 15px; border-radius: 12px; border: none; }
+
+/* 动作库增强 */
+.ex-card { background: var(--card); border-radius: 16rpx; padding: 24rpx; margin-bottom: 16rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06); }
+.ex-name { font-size: 30rpx; font-weight: 600; display: block; margin-bottom: 6rpx; color: var(--text); }
+.ex-cat { font-size: 22rpx; color: var(--text-secondary); display: block; margin-bottom: 10rpx; }
+.ex-desc { font-size: 26rpx; color: var(--text); line-height: 1.6; display: block; margin-bottom: 10rpx; }
+.ex-muscle { font-size: 24rpx; color: var(--primary); display: block; margin-bottom: 6rpx; padding: 8rpx 0; }
+.ex-mistake { font-size: 24rpx; color: #E67E22; display: block; margin-bottom: 6rpx; padding: 8rpo 0; }
+.ex-tips { font-size: 24rpx; color: #7C8DB5; display: block; margin-top: 6rpx; }
+.ex-video { margin-top: 12rpx; padding: 10rpx 20rpx; background: #F0F4FF; border-radius: 8rpx; display: inline-block; }
+.ex-video text { font-size: 24rpx; color: var(--primary); }

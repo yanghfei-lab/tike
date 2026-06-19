@@ -1,0 +1,65 @@
+<view class="page">
+  <!-- 日期选择器 -->
+  <view class="date-picker-bar">
+    <view class="dp-arrow" bindtap="prevDay">‹</view>
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="dp-center">
+        <text class="dp-date">{{date}}</text>
+        <text class="dp-week">{{dayData.dayOfWeek || '选择日期'}}</text>
+        <text class="dp-icon">▼</text>
+      </view>
+    </picker>
+    <view class="dp-arrow" bindtap="nextDay">›</view>
+  </view>
+
+  <!-- 全天营养总览 -->
+  <view class="nutrition-overview" wx:if="{{dayData.dailyTotal}}">
+    <view class="overview-title">今日营养总览</view>
+    <view class="overview-cards">
+      <view class="ov-card cal">
+        <text class="ov-val">{{dayData.dailyTotal.cal}}</text>
+        <text class="ov-label">热量(kcal)</text>
+      </view>
+      <view class="ov-card protein">
+        <text class="ov-val">{{dayData.dailyTotal.protein}}g</text>
+        <text class="ov-label">蛋白质</text>
+      </view>
+      <view class="ov-card fat">
+        <text class="ov-val">{{dayData.dailyTotal.fat}}g</text>
+        <text class="ov-label">脂肪</text>
+      </view>
+      <view class="ov-card carbs">
+        <text class="ov-val">{{dayData.dailyTotal.carbs}}g</text>
+        <text class="ov-label">碳水</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 按餐别展示 -->
+  <block wx:for="{{mealGroups}}" wx:key="label">
+    <view class="meal-section">
+      <view class="meal-label">
+        <text class="ml-icon">{{item.icon}}</text>
+        <text class="ml-text">{{item.label}}</text>
+        <text class="ml-summary" wx:if="{{item.totalCal}}">{{item.totalCal}}kcal</text>
+      </view>
+      <view class="dish-list">
+        <view class="dish-row" wx:for="{{item.items}}" wx:for-item="dish" wx:key="_id">
+          <view class="dish-info">
+            <text class="dish-cat">{{dish.subCategory}}</text>
+            <text class="dish-name">{{dish.name}}</text>
+          </view>
+          <view class="dish-nutrition" wx:if="{{dish.nutrition}}">
+            <text class="dn-cal">{{dish.nutrition.calories}}kcal</text>
+            <text class="dn-detail">P:{{dish.nutrition.protein}}g F:{{dish.nutrition.fat}}g C:{{dish.nutrition.carbs}}g</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 选餐按钮 -->
+  <view class="float-btn" bindtap="goMealSelect">
+    <text>🍽️ 今日选餐</text>
+  </view>
+</view>

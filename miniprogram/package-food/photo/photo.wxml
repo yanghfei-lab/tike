@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="title">{{mode === 'recognize' ? 'AI识别菜品' : '上传菜品照片'}}</view>
+
+  <view class="photo-area" bindtap="takePhoto">
+    <image wx:if="{{photoPath}}" class="preview-img" src="{{photoPath}}" mode="aspectFit"></image>
+    <view wx:else class="placeholder">
+      <text class="ph-icon">📷</text>
+      <text>点击拍照或选择图片</text>
+    </view>
+  </view>
+
+  <button class="btn" bindtap="takePhoto" wx:if="{{photoPath}}">📷 重新拍照</button>
+
+  <button class="btn ai" bindtap="startRecognize" wx:if="{{photoPath && !recognizing}}">
+    🤖 开始AI识别菜品
+  </button>
+
+  <view wx:if="{{recognizing}}" class="loading-text">AI 识别中...</view>
+
+  <view class="error-box" wx:if="{{errorMsg}}">
+    <text>⚠️ {{errorMsg}}</text>
+  </view>
+
+  <view class="result-card" wx:if="{{dishes.length}}">
+    <text class="rc-title">识别结果</text>
+    <view class="dish-row" wx:for="{{dishes}}" wx:key="name">
+      <view class="dish-info">
+        <text class="dish-name">{{item.name}}</text>
+        <text class="dish-conf">置信度 {{item.confidencePercent}}%</text>
+      </view>
+      <view class="dish-nutrition" wx:if="{{item.nutrition}}">
+        <text class="dn-cal">{{item.nutrition.calories}}kcal</text>
+        <text class="dn-detail">P:{{item.nutrition.protein}}g F:{{item.nutrition.fat}}g C:{{item.nutrition.carbs}}g</text>
+      </view>
+    </view>
+    <view class="total-row" wx:if="{{totalNutrition}}">
+      <text class="tr-title">营养合计</text>
+      <view class="tr-items">
+        <text user-select>热量 {{totalNutrition.calories}}kcal</text>
+        <text user-select>蛋白质 {{totalNutrition.protein}}g</text>
+        <text user-select>脂肪 {{totalNutrition.fat}}g</text>
+        <text user-select>碳水 {{totalNutrition.carbs}}g</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="photo-url-box" wx:if="{{photoUrl}}">
+    <text>图片已上传: {{photoUrl}}</text>
+    <button class="btn small" bindtap="copyUrl">复制URL</button>
+  </view>
+</view>

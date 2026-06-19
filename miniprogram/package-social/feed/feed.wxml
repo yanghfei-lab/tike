@@ -1,0 +1,61 @@
+<view class="page">
+  <view class="header">
+    <view class="header-user" wx:if="{{userProfile}}">
+      <image class="hu-avatar" wx:if="{{userProfile.avatarUrl}}" src="{{userProfile.avatarUrl}}" mode="aspectFill" />
+      <view class="hu-avatar hu-placeholder" wx:else>{{userProfile.nickname ? userProfile.nickname[0] : '?'}}</view>
+      <text class="hu-name">{{userProfile.nickname || '健身达人'}}</text>
+    </view>
+    <text class="header-title">健身圈</text>
+    <text class="header-desc">记录蜕变，见证成长</text>
+  </view>
+
+  <!-- 打卡区域 -->
+  <view class="checkin-bar">
+    <view class="checkin-status" wx:if="{{checkedIn}}">
+      <text class="ci-icon">✅</text>
+      <text class="ci-text">今日已打卡</text>
+      <text class="ci-day">{{checkinDay}}天连续</text>
+    </view>
+    <view class="checkin-btn" wx:else bindtap="doCheckin">
+      <text class="ci-icon">💪</text>
+      <text>打卡</text>
+    </view>
+    <view class="post-btn" bindtap="goPost">
+      <text>✏️ 发动态</text>
+    </view>
+  </view>
+
+  <view class="feed-list">
+    <view class="post-card" wx:for="{{feed}}" wx:key="id">
+      <!-- 头像行 -->
+      <view class="post-header">
+        <view class="ph-avatar">{{item.nickname[0]}}</view>
+        <view class="ph-info">
+          <text class="ph-name">{{item.nickname}}</text>
+          <text class="ph-time">{{item.createdAt}}</text>
+        </view>
+        <text class="ph-type" wx:if="{{item.type==='checkin'}}">🏅打卡</text>
+      </view>
+
+      <!-- 内容 -->
+      <view class="post-content" wx:if="{{item.content}}">{{item.content}}</view>
+
+      <!-- 图片 -->
+      <view class="post-images" wx:if="{{item.images}}">
+        <image class="pi-img" wx:for="{{item.images}}" wx:key="*this" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}" data-imgs="{{item.imagesStr}}"></image>
+      </view>
+
+      <!-- 互动栏 -->
+      <view class="post-actions">
+        <view class="pa-btn {{item.isLiked?'liked':''}}" bindtap="toggleLike" data-id="{{item.id}}">
+          <text>{{item.isLiked ? '❤️' : '🤍'}} {{item.likeCount || 0}}</text>
+        </view>
+        <view class="pa-btn" bindtap="goComment" data-id="{{item.id}}">
+          <text>💬 {{item.commentCount || 0}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{feed.length===0}}">暂无动态，快来发布第一条吧！</view>
+  </view>
+</view>

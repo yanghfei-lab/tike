@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="chart-header">
+    <text class="chart-title">身体数据趋势</text>
+    <view class="chart-tabs">
+      <text class="tab {{chartType==='weight'?'active':''}}" bindtap="switchChart" data-type="weight">体重</text>
+      <text class="tab {{chartType==='bmi'?'active':''}}" bindtap="switchChart" data-type="bmi">BMI</text>
+    </view>
+  </view>
+
+  <view class="chart-container">
+    <canvas type="2d" id="trendChart" class="trend-chart"></canvas>
+  </view>
+
+  <view class="history-list">
+    <text class="list-title">历史记录</text>
+    <view class="record-row" wx:for="{{records}}" wx:key="id">
+      <view class="rec-date">{{item.recordedAt}}</view>
+      <view class="rec-data">
+        <text class="rec-val">体重: <text class="bold">{{item.weight}}kg</text></text>
+        <text class="rec-val">BMI: <text class="bold">{{item.bmi}}</text></text>
+        <text class="rec-note" wx:if="{{item.note}}">{{item.note}}</text>
+      </view>
+      <view class="rec-del" bindtap="deleteRecord" data-id="{{item.id}}">✕</view>
+    </view>
+    <view class="empty" wx:if="{{records.length===0}}">暂无记录</view>
+  </view>
+
+  <button class="add-btn" bindtap="goAdd">+ 新增记录</button>
+</view>

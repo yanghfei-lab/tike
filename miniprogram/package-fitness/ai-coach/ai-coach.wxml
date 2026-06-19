@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="chat-header">
+    <text class="chat-title">AI 健身教练</text>
+    <text class="chat-status">{{connected ? '在线' : '未连接'}}</text>
+  </view>
+
+  <scroll-view scroll-y class="chat-body" scroll-top="{{scrollTop}}">
+    <view wx:for="{{messages}}" wx:key="id" class="msg {{item.role}}">
+      <text class="msg-text">{{item.content}}</text>
+    </view>
+    <view wx:if="{{loading}}" class="msg assistant">
+      <text class="msg-text typing">正在输入...</text>
+    </view>
+  </scroll-view>
+
+  <view class="chat-input">
+    <input class="input-box" placeholder="输入健身问题..." value="{{inputText}}" bindinput="onInput" bindconfirm="send"/>
+    <button class="send-btn" bindtap="send" disabled="{{!inputText}}">发送</button>
+  </view>
+</view>

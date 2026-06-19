@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="hero">
+    <text class="hero-title">体刻</text>
+    <text class="hero-sub">记录身体的每一刻</text>
+  </view>
+
+  <!-- AI推荐今日搭配 - CTA按钮 -->
+  <view class="ai-banner" bindtap="goAIRecommend">
+    <view class="ai-banner-content">
+      <text class="ai-banner-icon">🤖</text>
+      <view class="ai-banner-text">
+        <text class="ai-banner-title">AI推荐今日搭配</text>
+        <text class="ai-banner-desc">减脂 · 增肌 · 控糖 · 均衡 → 一键选择</text>
+      </view>
+    </view>
+    <text class="ai-banner-arrow">›</text>
+  </view>
+
+  <view class="quick-actions">
+    <view class="action-card green" bindtap="goFood">
+      <text class="action-icon">🍽️</text>
+      <text class="action-title">食堂菜谱</text>
+      <text class="action-desc">上传菜单 · 选餐 · 营养计算</text>
+    </view>
+    <view class="action-card blue" bindtap="goRecord">
+      <text class="action-icon">📊</text>
+      <text class="action-title">体脂记录</text>
+      <text class="action-desc">拍照识别 · 趋势图表</text>
+    </view>
+    <view class="action-card amber" bindtap="goFitness">
+      <text class="action-icon">🏋️</text>
+      <text class="action-title">健身指导</text>
+      <text class="action-desc">训练计划 · AI教练</text>
+    </view>
+    <view class="action-card coral" bindtap="goSocial">
+      <text class="action-icon">💬</text>
+      <text class="action-title">健身分享</text>
+      <text class="action-desc">动态 · 打卡 · 互动</text>
+    </view>
+  </view>
+</view>

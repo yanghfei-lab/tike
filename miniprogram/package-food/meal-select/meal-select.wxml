@@ -1,0 +1,89 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-title">
+      {{mealType === 'breakfast' ? '选早点' : mealType === 'lunch' ? '选午餐' : '选菜'}}
+    </text>
+    <text class="header-date">{{date}}</text>
+  </view>
+
+  <!-- 菜品选择区 -->
+  <view class="section">
+    <text class="section-title">可选的菜（点击勾选）</text>
+    <view class="dish-grid">
+      <view wx:for="{{allDishes}}" wx:key="_id"
+        class="dish-item {{selectedIds.indexOf(item._id) > -1 ? 'selected' : ''}}"
+        bindtap="toggleDish" data-id="{{item._id}}">
+        <text class="dish-check">{{selectedIds.indexOf(item._id) > -1 ? '✓' : ''}}</text>
+        <view class="dish-info">
+          <text class="dish-name">{{item.name}}</text>
+          <text class="dish-cat">{{categoryLabel[item.category] || item.category}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{allDishes.length === 0}}" class="empty">加载中...</view>
+  </view>
+
+  <!-- 计算按钮 -->
+  <button class="calc-btn" bindtap="doCalculate" disabled="{{selectedIds.length === 0 || calculating}}"
+    loading="{{calculating}}">
+    {{calculating ? '计算中...' : '计算营养（已选' + selectedIds.length + '道）'}}
+  </button>
+
+  <!-- 营养结果 -->
+  <view wx:if="{{result}}" class="result">
+    <text class="result-title">营养分析结果</text>
+
+    <!-- 总量 -->
+    <view class="total-bar">
+      <view class="total-item">
+        <text class="total-val">{{result.total.calories}}</text>
+        <text class="total-unit">kcal</text>
+      </view>
+      <view class="total-item">
+        <text class="total-val">{{result.total.protein}}</text>
+        <text class="total-unit">蛋白质 g</text>
+      </view>
+      <view class="total-item">
+        <text class="total-val">{{result.total.fat}}</text>
+        <text class="total-unit">脂肪 g</text>
+      </view>
+      <view class="total-item">
+        <text class="total-val">{{result.total.carbs}}</text>
+        <text class="total-unit">碳水 g</text>
+      </view>
+    </view>
+
+    <!-- 占比环 -->
+    <view class="macro-bars">
+      <view class="macro-row">
+        <text class="macro-label">蛋白质</text>
+        <view class="macro-track"><view class="macro-fill protein" style="width: {{proteinPct}}%"></view></view>
+        <text class="macro-val">{{result.total.protein}}g</text>
+      </view>
+      <view class="macro-row">
+        <text class="macro-label">脂肪</text>
+        <view class="macro-track"><view class="macro-fill fat" style="width: {{fatPct}}%"></view></view>
+        <text class="macro-val">{{result.total.fat}}g</text>
+      </view>
+      <view class="macro-row">
+        <text class="macro-label">碳水</text>
+        <view class="macro-track"><view class="macro-fill carbs" style="width: {{carbsPct}}%"></view></view>
+        <text class="macro-val">{{result.total.carbs}}g</text>
+      </view>
+    </view>
+
+    <!-- 逐菜品 -->
+    <view class="detail-title">逐菜分析</view>
+    <view wx:for="{{result.nutritionItems}}" wx:key="dishName" class="detail-row">
+      <view class="detail-left">
+        <text class="detail-name">{{item.dishName}}</text>
+        <text class="detail-source">{{item.source === 'builtin' ? '内置库' : item.source === 'builtin-fuzzy' ? '模糊匹配' : item.source === 'llm' ? 'AI估算' : '默认值'}}</text>
+      </view>
+      <text class="detail-cal">{{item.calories}} kcal</text>
+    </view>
+
+    <button class="save-btn" bindtap="saveMeal">保存记录</button>
+  </view>
+</view>
